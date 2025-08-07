@@ -1,0 +1,11 @@
+{{ file.Read "prompts/tone.txt" }}
+
+{{ repomix }}
+
+<schema>
+{{ file.Read "schemas/tasks.schema.json" }}
+</schema>
+
+Create a list of tasks to improve the code following the <schema>.
+
+Output _only_ the json, nothing else. Don't even output the json markdown codefence. JUST THE JSON!!!

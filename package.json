@@ -1,0 +1,20 @@
+{
+  "name": "claude-lessons",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate-types": "json-schema-to-zod --input schemas/tasks.schema.json --output schemas/tasks.zod.ts --name tasksSchema --type Tasks"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "json-schema-to-typescript": "^15.0.4",
+    "json-schema-to-zod": "^2.6.1"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "zod": "^4.0.14"
+  }
+}

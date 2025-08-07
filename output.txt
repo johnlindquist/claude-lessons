@@ -1,0 +1,16 @@
+Looking at this package.json file:
+
+**Main dependencies:**
+- No runtime dependencies
+- Dev dependency: `@types/bun` (TypeScript types for Bun runtime)
+- Peer dependency: `typescript` ^5
+
+**Project details:**
+- Name: "claude-lessons"
+- Entry point: `index.ts`
+- ES module project (`"type": "module"`)
+- Private package (not published to npm)
+- Uses Bun as the JavaScript runtime (indicated by @types/bun)
+- TypeScript-based project
+
+This appears to be a private TypeScript project running on Bun, likely for educational or tutorial purposes related to Claude (given the name). The minimal dependencies suggest it's either a new project or a simple one focused on learning/teaching.

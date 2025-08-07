@@ -1,0 +1,4 @@
+plugins:
+  repomix:
+    cmd: /Users/johnlindquist/.npm-global/bin/repomix
+    args: ["--stdout", "--include", "**/*.json, **/*.ts", "--no-file-summary", "--ignore", "schemas"]
