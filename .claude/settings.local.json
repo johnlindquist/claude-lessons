@@ -1,13 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "mcp__deepwiki__ask_question",
-      "Bash(mkdir:*)",
-      "Bash(ollama list:*)",
-      "Bash(bun install:*)",
-      "Bash(bun run:*)",
-      "Bash(bunx json-schema-to-zod:*)"
-    ],
-    "deny": []
+      "Skill(timestamp)",
+      "Skill(compress)",
+      "Bash(bun run scripts/compress.ts:*)"
+    ]
   }
 }
