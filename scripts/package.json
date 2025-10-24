@@ -2,7 +2,8 @@
   "name": "scripts",
   "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/tar-fs": "^2.0.4"
   },
   "peerDependencies": {
     "typescript": "^5"

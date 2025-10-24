@@ -1,7 +1,7 @@
 ---
 name: compress
 description: Compress the resulting files of a user's request
-allowed-tools: Write, Bash(bun run scripts/compress.ts:*)
+allowed-tools: Bash(bun run scripts/compress.ts:*)
 ---
 
 ## Requirements

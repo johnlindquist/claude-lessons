@@ -3,7 +3,23 @@
     "allow": [
       "Skill(timestamp)",
       "Skill(compress)",
-      "Bash(bun run scripts/compress.ts:*)"
+      "Bash(bun run scripts/compress.ts:*)",
+      "Bash(find:*)",
+      "Bash(awk:*)",
+      "Bash(sort:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run .claude/hooks/index.ts"
+          }
+        ]
+      }
     ]
   }
 }
