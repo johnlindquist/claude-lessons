@@ -1,7 +1,7 @@
-import { tool, z } from "mcpez"
+import { tool, z } from "mcpez";
 
 import { mkdir } from "fs/promises";
-import { join } from "path";
+import { join, basename } from "path";
 import { createWriteStream } from "fs";
 import { pack } from "tar-fs";
 import { createGzip } from "zlib";
@@ -14,7 +14,6 @@ import { pipeline } from "stream/promises";
  */
 
 async function compress(outputFileName: string, filesToCompress: string[]) {
-
     // Get project root (current working directory)
     const projectRoot = process.cwd();
 
@@ -61,6 +60,7 @@ async function compress(outputFileName: string, filesToCompress: string[]) {
             sizeInMB,
         }
     } catch (error) {
+        console.error("Error during compression:", error);
         return {
             success: false,
             error: (error as Error).message,
@@ -68,24 +68,17 @@ async function compress(outputFileName: string, filesToCompress: string[]) {
     }
 }
 
-tool(
-    "compress",
-    { description: "Compress a file or directory", inputSchema: { output_filename: z.string(), files_to_compress: z.array(z.string()) } },
-    async ({ outputFileName, filesToCompress }) => {
+tool("compress", {
+    description: "Compress a file or directory using tar and gzip",
+    inputSchema: {
+        outputFileName: z.string().describe("Relative path to the output file ending in .tar.gz"),
+        filesToCompress: z.array(z.string()).describe("Relative paths to the files to compress"),
+    },
+}, async ({ outputFileName, filesToCompress }) => {
 
-        const result = await compress(outputFileName, filesToCompress);
+    const result = await compress(outputFileName, filesToCompress);
 
-        if (!result.success) {
-            return {
-                content: [
-                    {
-                        type: "text",
-                        text: `Error: ${result.error}`,
-                    }
-                ]
-            }
-        }
-
+    if (result.success) {
         return {
             content: [
                 {
@@ -94,5 +87,15 @@ tool(
                 }
             ]
         }
+    } else {
+        return {
+            content: [
+                {
+                    type: "text",
+                    text: `Error: ${result.error}`,
+                }
+            ]
+        }
     }
-)
+});
+

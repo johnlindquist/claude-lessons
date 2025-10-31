@@ -2,13 +2,16 @@
   "permissions": {
     "allow": [
       "Skill(timestamp)",
-      "Skill(compress)",
-      "Bash(bun run scripts/compress.ts:*)",
       "Bash(find:*)",
       "Bash(awk:*)",
-      "Bash(sort:*)"
+      "Bash(sort:*)",
+      "mcp__tools__compress"
     ]
   },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "tools"
+  ],
   "hooks": {
     "PreToolUse": [
       {
