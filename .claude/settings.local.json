@@ -1,13 +1,28 @@
 {
   "permissions": {
     "allow": [
-      "mcp__deepwiki__ask_question",
-      "Bash(mkdir:*)",
-      "Bash(ollama list:*)",
-      "Bash(bun install:*)",
-      "Bash(bun run:*)",
-      "Bash(bunx json-schema-to-zod:*)"
-    ],
-    "deny": []
+      "Skill(timestamp)",
+      "Bash(find:*)",
+      "Bash(awk:*)",
+      "Bash(sort:*)",
+      "mcp__tools__compress"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "tools"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun run .claude/hooks/index.ts"
+          }
+        ]
+      }
+    ]
   }
 }

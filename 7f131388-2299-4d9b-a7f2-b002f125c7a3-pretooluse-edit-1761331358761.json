@@ -1,0 +1,13 @@
+{
+  "session_id": "7f131388-2299-4d9b-a7f2-b002f125c7a3",
+  "transcript_path": "/Users/johnlindquist/.claude/projects/-Users-johnlindquist-dev-claude-lessons/7f131388-2299-4d9b-a7f2-b002f125c7a3.jsonl",
+  "cwd": "/Users/johnlindquist/dev/claude-lessons",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "/Users/johnlindquist/dev/claude-lessons/.claude/hooks/index.ts",
+    "old_string": "import type { PreToolUseHookInput } from \"@anthropic-ai/claude-agent-sdk\"\n\nconst input: PreToolUseHookInput = await Bun.stdin.json()\n\nconst fileName = `${input.session_id}-${input.hook_event_name}-${input.tool_name}-${Date.now()}.json`.replace(/\\s/g, \"-\").toLowerCase()\nawait Bun.file(`./${fileName}`).write(JSON.stringify(input, null, 2))",
+    "new_string": "import type { PreToolUseHookInput } from \"@anthropic-ai/claude-agent-sdk\"\n\nconst input: PreToolUseHookInput = await Bun.stdin.json()\n\n// Only allow Bash commands that run scripts from \"bun run scripts\" directory\nif (input.tool_name === \"Bash\") {\n  const command = input.tool_input?.command as string\n\n  // Check if the command matches the pattern \"bun run scripts/*\"\n  const allowedPattern = /^bun\\s+run\\s+scripts\\//\n\n  if (allowedPattern.test(command)) {\n    // Allow this command\n    process.exit(0)\n  } else {\n    // Block all other Bash commands\n    process.exit(2)\n  }\n}\n\n// Allow all non-Bash tools\nprocess.exit(0)"
+  }
+}
