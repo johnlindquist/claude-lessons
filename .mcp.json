@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tools": {
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "./.claude/mcp/index.ts"
+      ],
+      "env": {}
+    }
+  }
+}
